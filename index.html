@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14251f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="75 Day Reset">
+<meta name="description" content="Your personal 75-day transformation planner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>75 Day Reset</title>
+<style>
+:root{color-scheme:dark;--bg:#101914;--panel:#192720;--panel2:#21352b;--green:#83b99a;--green2:#b6d9c2;--text:#f0f4ef;--muted:#9eafa3;--border:#34473c;--gold:#d8bd83;--danger:#d78c83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:#14251f;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.brand{font-size:10px;letter-spacing:2.5px;color:var(--green);font-weight:800}
+h1{font-size:29px;margin:7px 0}.subtitle,.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}
+.stat{background:var(--panel2);padding:10px 8px;border-radius:10px;min-width:0}
+.stat strong{display:block;color:var(--green2);font-size:20px}.stat small{font-size:10px;color:var(--muted)}
+.progress{height:7px;background:#34473c;border-radius:20px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green)}
+main{max-width:900px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:13px}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:15px;margin:15px 0 9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+label{font-size:12px;color:var(--muted)}
+input,textarea,select{width:100%;background:#101b15;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px;outline:none}
+textarea{min-height:75px;resize:vertical}
+button{border:0}
+.btn{background:var(--green);color:#14251f;padding:10px 14px;border-radius:8px;font-weight:750}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:#6b3434;color:white}
+.btn.small{font-size:12px;padding:7px 10px}
+.tag{display:inline-block;background:var(--panel2);color:var(--green2);padding:5px 9px;border-radius:20px;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#14251f;border-top:1px solid var(--border);display:flex;overflow-x:auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:4px}
+nav button{flex:1;min-width:65px;background:transparent;color:var(--muted);font-size:10px;padding:8px 4px;border-radius:8px}
+nav button.active{background:var(--panel2);color:var(--green2)}
+nav button span{display:block;font-size:17px;margin-bottom:3px}
+.page.hidden{display:none}
+.learning-prompt{background:#15231b;border:1px solid var(--border);border-radius:10px;padding:12px;margin:9px 0}.learning-prompt strong{color:var(--green2)}
+.habit{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.habit input{width:20px;height:20px;accent-color:var(--green)}
+.habit span{flex:1;font-size:14px}.habit.checked span{text-decoration:line-through;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekday{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}
+.calendar-day{min-height:49px;border:1px solid var(--border);background:#15231b;color:var(--text);border-radius:7px;position:relative;padding:5px;text-align:center}
+.calendar-day.selected{background:#315a43;border-color:var(--green)}
+.calendar-day.done:after{content:"";position:absolute;bottom:5px;right:5px;background:var(--green);width:6px;height:6px;border-radius:50%}
+.calendar-day small{display:block;color:var(--muted);font-size:9px}
+.exercise-card,.book-card{background:#15231b;border:1px solid var(--border);border-radius:10px;padding:12px;margin:9px 0}
+.notice{border-left:3px solid var(--gold);padding:11px;background:#29291f;color:#e2d4ad;border-radius:5px;font-size:12px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+@media(min-width:700px){body{padding-bottom:20px}nav{position:sticky;top:0;justify-content:center;padding:8px}nav button{max-width:110px;font-size:12px}main{padding:22px}header{position:relative}.stats{max-width:700px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">PERSONAL DEVELOPMENT SYSTEM · 2027</div>
+ <h1>75 DAY RESET</h1>
+ <div class="subtitle">January 1 – March 16, 2027</div>
+ <div class="stats">
+  <div class="stat"><strong id="dayStat">1/75</strong><small>Selected day</small></div>
+  <div class="stat"><strong id="completionStat">0%</strong><small>Habits logged</small></div>
+  <div class="stat"><strong id="perfectStat">0</strong><small>Complete days</small></div>
+  <div class="stat"><strong id="streakStat">0</strong><small>Smoke/alcohol-free days</small></div>
+ </div>
+ <div class="progress"><div id="overallBar" style="width:0%"></div></div>
+</header>
+<main>
+<section id="dashboard" class="page">
+ <div class="panel">
+  <div class="row"><div><h2>Welcome to your reset.</h2><div class="muted" id="todayText"></div></div><span class="tag">75 DAYS · 2027</span></div>
+  <div class="grid" style="margin-top:14px">
+   <div class="stat"><strong id="todayCompletion">0/10</strong><small>Today's habits</small></div>
+   <div class="stat"><strong id="booksFinished">0/3</strong><small>Books completed</small></div>
+  </div>
+  <h3>Today's commitments</h3><div id="dashboardHabits"></div>
+  <button class="btn" onclick="showPage('daily')">Open daily planner</button>
+ </div>
+ <div class="panel"><h2>Milestones</h2><div id="milestones"></div></div>
+ <div class="panel"><h2>Your commitment</h2><p class="muted">I will take responsibility for my body, mind, habits and future. I will build discipline one day at a time.</p></div>
+</section>
+<section id="calendar" class="page hidden"><div class="panel"><h2>75-day calendar</h2><p class="muted">Select a date to open its planner.</p><div id="calendarContainer"></div></div></section>
+<section id="daily" class="page hidden">
+ <div class="panel">
+  <div class="row"><div><h2>Daily planner</h2><div class="muted" id="selectedDate"></div></div><span class="tag" id="selectedDay"></span></div>
+  <div class="row" style="margin:15px 0"><button class="btn secondary" onclick="changeDay(-1)">← Previous</button><input id="dayInput" type="number" min="1" max="75" value="1" style="max-width:90px" onchange="selectDay(this.value)"><button class="btn secondary" onclick="changeDay(1)">Next →</button></div>
+  <h3>Daily commitments</h3><div id="dailyHabits"></div>
+  <h3>Suggested timetable</h3>
+  <table><tr><th>Time</th><th>Activity</th></tr>
+  <tr><td>07:00</td><td>Wake up, water and sunlight</td></tr><tr><td>07:20</td><td>Meditation and breathing</td></tr><tr><td>07:40</td><td>Breakfast and planning</td></tr><tr><td>09:00</td><td>Work / university / responsibilities</td></tr><tr><td>12:30</td><td>Lunch and short walk</td></tr><tr><td>16:00</td><td>Gym or planned activity</td></tr><tr><td>17:30</td><td>Post-workout meal</td></tr><tr><td>19:00</td><td>Dinner</td></tr><tr><td>20:00</td><td>Reading</td></tr><tr><td>20:40</td><td>Journal and reflection</td></tr><tr><td>22:30</td><td>Sleep</td></tr></table>
+ </div>
+ <div class="panel"><h2>Daily reflection</h2>
+  <div class="field"><label>Mood</label><select data-record="mood"><option value="">Select mood</option><option>Excellent</option><option>Good</option><option>Neutral</option><option>Low</option><option>Struggling</option></select></div>
+  <div class="field"><label>What went well?</label><textarea data-record="journal"></textarea></div>
+  <div class="field"><label>My biggest achievement</label><textarea data-record="achievement"></textarea></div>
+  <div class="field"><label>What should I improve tomorrow?</label><textarea data-record="improvement"></textarea></div>
+  <div class="field"><label>Three things I'm grateful for</label><textarea data-record="gratitude"></textarea></div>
+ </div>
+</section>
+<section id="training" class="page hidden">
+ <div class="panel"><h2>Gym & training</h2><div id="workoutSchedule"></div></div>
+ <div class="panel"><h2>Exercise log</h2>
+  <div class="field"><label>Exercise name</label><input id="exerciseName" placeholder="e.g. Bench press"></div>
+  <div class="grid"><div class="field"><label>Sets</label><input id="exerciseSets" type="number"></div><div class="field"><label>Reps</label><input id="exerciseReps" type="number"></div><div class="field"><label>Weight (kg)</label><input id="exerciseWeight" type="number" step=".5"></div><div class="field"><label>Duration (minutes)</label><input id="exerciseDuration" type="number"></div></div>
+  <button class="btn" onclick="addExercise()">Add exercise</button><div id="exerciseLog"></div>
+  <div class="field"><label>Training notes</label><textarea data-record="trainingNotes"></textarea></div>
+ </div>
+ <div class="notice">Daily movement does not mean intense lifting every day. Keep active recovery and rest in your programme.</div>
+</section>
+<section id="nutrition" class="page hidden">
+ <div class="panel"><h2>Nutrition & hydration</h2><div id="mealFields"></div></div>
+ <div class="panel"><h2>Daily nutrition totals</h2><div class="grid">
+  <div class="field"><label>Calories</label><input data-record="calories" type="number"></div><div class="field"><label>Protein (g)</label><input data-record="protein" type="number"></div>
+  <div class="field"><label>Carbs (g)</label><input data-record="carbs" type="number"></div><div class="field"><label>Fat (g)</label><input data-record="fat" type="number"></div>
+  <div class="field"><label>Water (litres)</label><input data-record="water" type="number" step=".1"></div><div class="field"><label>Fruit/vegetable servings</label><input data-record="produce" type="number"></div>
+ </div><div class="field"><label>Nutrition notes</label><textarea data-record="nutritionNotes"></textarea></div></div>
+</section>
+<section id="books" class="page hidden"><div class="panel"><h2>Reading programme</h2><p class="muted">Three books · 30 minutes per day.</p><div id="bookList"></div></div></section>
+<section id="learning" class="page hidden">
+ <div class="panel">
+  <div class="row"><div><h2>Daily Learning Lab</h2><div class="muted" id="learningDate"></div></div><span class="tag">20–30 MIN / DAY</span></div>
+  <p class="muted">One new idea, skill or subject every day. Explore it, practise it, and write down what you discovered.</p>
+  <div class="grid" style="margin-top:12px">
+   <div class="stat"><strong id="learningDone">0/75</strong><small>Days completed</small></div>
+   <div class="stat"><strong id="learningStreak">0</strong><small>Learning streak</small></div>
+  </div>
+  <div class="progress"><div id="learningBar" style="width:0%"></div></div>
+  <div class="learning-prompt"><div class="muted" id="learningCategory">TODAY'S IDEA</div><h3 id="learningSuggestion" style="margin:7px 0">Choose a topic and get curious.</h3><p class="muted" id="learningDescription"></p><button class="btn secondary small" onclick="useLearningSuggestion()">Use this idea</button> <button class="btn secondary small" onclick="nextLearningSuggestion()">Another idea ↻</button></div>
+  <div class="field"><label>What are you learning today?</label><input id="learningTopic" placeholder="e.g. Maltese history, basic Italian, chess openings"></div>
+  <div class="grid"><div class="field"><label>Category</label><select id="learningType"><option>History</option><option>Language</option><option>Science</option><option>Technology</option><option>Business & finance</option><option>Communication</option><option>Cooking</option><option>Art & design</option><option>Music</option><option>Practical life skill</option><option>Sport & movement</option><option>Other</option></select></div><div class="field"><label>Time spent (minutes)</label><input id="learningMinutes" type="number" min="0" max="600" placeholder="30"></div></div>
+  <div class="field"><label>What did I learn? (key notes)</label><textarea id="learningNotes" placeholder="Write the most useful things you discovered..."></textarea></div>
+  <div class="field"><label>How will I practise or use it?</label><textarea id="learningPractice" placeholder="One small action to put this into practice..."></textarea></div>
+  <label class="habit"><input id="learningComplete" type="checkbox"><span>I've completed today's learning session</span></label>
+  <button class="btn" onclick="saveLearning()">Save learning entry</button>
+ </div>
+ <div class="panel"><h2>Learning history</h2><p class="muted">Your completed topics from across the 75 days.</p><div id="learningHistory"></div></div>
+</section>
+<section id="mental" class="page hidden"><div class="panel"><h2>Mental health journal</h2><div class="grid">
+ <div class="field"><label>Mood (1–10)</label><input data-record="moodScore" type="number" min="1" max="10"></div><div class="field"><label>Stress (1–10)</label><input data-record="stress" type="number" min="1" max="10"></div>
+ <div class="field"><label>Energy (1–10)</label><input data-record="energy" type="number" min="1" max="10"></div><div class="field"><label>Sleep (hours)</label><input data-record="sleep" type="number" step=".5"></div>
+ </div><div class="field"><label>What is occupying my mind?</label><textarea data-record="mind"></textarea></div><div class="field"><label>What am I grateful for?</label><textarea data-record="mentalGratitude"></textarea></div><div class="field"><label>One thing I did for myself today</label><textarea data-record="selfCare"></textarea></div><div class="field"><label>One thing I want to let go of</label><textarea data-record="lettingGo"></textarea></div></div></section>
+<section id="weekly" class="page hidden"><div class="panel"><h2>Weekly reviews</h2><p class="muted">Eleven reviews to reflect and adjust.</p><div id="weeklyReviews"></div></div></section>
+<section id="progress" class="page hidden">
+ <div class="panel"><h2>Body transformation</h2><div class="field"><label>Assessment day</label><select id="assessmentDay"><option value="1">Day 1 – Baseline</option><option value="25">Day 25</option><option value="50">Day 50</option><option value="75">Day 75 – Final</option></select></div>
+ <div class="grid"><div class="field"><label>Weight (kg)</label><input id="measureWeight" type="number" step=".1"></div><div class="field"><label>Waist (cm)</label><input id="measureWaist" type="number" step=".1"></div><div class="field"><label>Chest (cm)</label><input id="measureChest" type="number" step=".1"></div><div class="field"><label>Arms (cm)</label><input id="measureArms" type="number" step=".1"></div><div class="field"><label>Body fat (%) optional</label><input id="measureFat" type="number" step=".1"></div></div>
+ <button class="btn" onclick="saveMeasurement()">Save assessment</button></div>
+ <div class="panel"><h2>Measurement history</h2><div id="measurementHistory"></div></div>
+ <div class="panel"><h2>Final reflection</h2><textarea id="finalReflection" placeholder="What changed in 75 days? What are you proud of?"></textarea><button class="btn" onclick="saveFinalReflection()">Save reflection</button></div>
+</section>
+<section id="settings" class="page hidden">
+ <div class="panel"><h2>Backup & settings</h2><p class="muted">Data is stored on this device. Export backups regularly.</p>
+ <button class="btn" onclick="exportData()">Export backup</button>
+ <div class="field"><label>Import backup JSON</label><input id="importFile" type="file" accept=".json,application/json" onchange="importData(event)"></div>
+ <button class="btn secondary" onclick="window.print()">Print planner</button></div>
+ <div class="panel"><h2>Challenge dates</h2><p>Start: January 1, 2027</p><p>Finish: March 16, 2027</p><p>75 days inclusive.</p><button class="btn danger" onclick="resetData()">Reset all planner data</button></div>
+ <div class="notice">If you drink heavily or daily, speak to a healthcare professional before stopping abruptly. Alcohol withdrawal can be dangerous.</div>
+</section>
+</main>
+<nav id="nav">
+ <button class="active" data-page="dashboard"><span>⌂</span>Home</button>
+ <button data-page="calendar"><span>▦</span>Calendar</button>
+ <button data-page="daily"><span>☑</span>Today</button>
+ <button data-page="training"><span>⌁</span>Gym</button>
+ <button data-page="nutrition"><span>◉</span>Food</button>
+ <button data-page="books"><span>▤</span>Books</button>
+ <button data-page="learning"><span>✦</span>Learn</button>
+ <button data-page="mental"><span>♡</span>Mind</button>
+ <button data-page="weekly"><span>▣</span>Reviews</button>
+ <button data-page="progress"><span>↗</span>Progress</button>
+ <button data-page="settings"><span>⚙</span>Backup</button>
+</nav>
+<script>
+"use strict";
+const START=new Date(Date.UTC(2027,0,1)),TOTAL=75,KEY="75DayReset2027_v2";
+const HABITS=[["workout","Workout or planned recovery"],["reading","Read at least 30 minutes"],["meditation","Meditation / breathing"],["journal","Daily journal"],["nutrition","Follow nutrition plan"],["waterHabit","Meet hydration target"],["steps","Daily movement target"],["alcohol","Zero alcohol"],["smoking","Zero cigarettes and nicotine"],["sleepHabit","Sleep 7–9 hours"]];
+const WORKOUTS=["Push – strength","Pull – strength","Legs – strength","Cardio + mobility","Push – hypertrophy","Pull + core","Active recovery"];
+const MEALS=["Breakfast","Morning snack","Lunch","Pre-workout","Post-workout","Dinner"];
+const BOOKS=[{title:"Models",author:"Mark Manson",target:"Days 1–25"},{title:"How to Talk to Anyone",author:"Leil Lowndes",target:"Days 26–50"},{title:"The Charisma Myth",author:"Olivia Fox Cabane",target:"Days 51–75"}];
+let data={records:{},books:BOOKS.map(b=>({...b,progress:0})),measurements:{},exercises:{},weekly:{},finalReflection:""};
+let selectedDay=1;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.records&&x.books&&x.measurements)data={...data,...x}}catch(e){console.warn("Could not load saved planner",e)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));updateDashboard()}catch(e){alert("Storage is full or unavailable. Export a backup.")}}
+function getDate(n){const d=new Date(START);d.setUTCDate(d.getUTCDate()+n-1);return d}
+function formatDate(n){return getDate(n).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}
+function rec(n=selectedDay){if(!data.records[n])data.records[n]={};return data.records[n]}
+function setRecord(k,v){rec()[k]=v;save()}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const LEARNING_IDEAS=[
+ ["History","The history of Malta","Explore the Great Siege, the Knights of St John, or Malta's path to independence."],
+ ["Language","Learn 10 useful Italian phrases","Practise greetings, ordering food, asking directions and introducing yourself."],
+ ["Science","How the human brain learns","Discover neuroplasticity, memory and how practice strengthens skills."],
+ ["Technology","Understand how the internet works","Learn what servers, browsers, DNS and HTTPS do."],
+ ["Business & finance","Read a company's income statement","Identify revenue, costs, profit and what each can tell you."],
+ ["Communication","Practise active listening","Learn to ask open questions, reflect back and listen without interrupting."],
+ ["Cooking","Master one basic knife skill","Practise a safe, consistent dice or julienne using a suitable ingredient."],
+ ["Art & design","Learn the basics of colour theory","Explore hue, saturation, contrast and complementary colours."],
+ ["Music","Learn rhythm and time signatures","Clap simple 4/4 and 3/4 patterns and recognise the difference."],
+ ["Practical life skill","Learn basic clothing care","Understand laundry symbols, fabric care and how to remove common stains safely."],
+ ["Sport & movement","Learn a mobility sequence","Study controlled hip, shoulder and ankle mobility drills and practise gently."],
+ ["Science","Understand how nutrition labels work","Compare serving size, protein, fibre, sugar and energy on food labels."],
+ ["History","Explore the history of the Roman Empire","Trace its early beginnings, expansion, government and lasting influence."],
+ ["Business & finance","Understand compound interest","Calculate how money can grow over time and how fees affect returns."],
+ ["Technology","Try the basics of HTML","Build a tiny page with a heading, paragraph and link."],
+ ["Communication","Learn to give constructive feedback","Practise being specific, respectful and focused on actions."],
+ ["Cooking","Understand how to cook eggs three ways","Compare boiled, scrambled and omelette methods; note timing and texture."],
+ ["Art & design","Learn perspective drawing","Practise a simple one-point perspective room or street."],
+ ["Language","Learn 15 new words in a language you choose","Make flashcards and use each word in a short sentence."],
+ ["Practical life skill","Learn basic first-aid principles","Study how to assess scene safety and when to call emergency services; use a reputable course."],
+ ["Science","Explore the solar system","Learn the order and defining features of the planets."],
+ ["Business & finance","Understand supply and demand","Use a real product example to explain how price and availability interact."],
+ ["Music","Learn a simple melody","Choose a beginner instrument or singing exercise and practise slowly."],
+ ["History","Discover the Renaissance","Explore its art, ideas, science and key historical centres."],
+ ["Technology","Learn spreadsheet formulas","Practise SUM, AVERAGE and IF using a small sample table."],
+ ["Practical life skill","Learn how to sew on a button","Practise threading a needle and securing a button on spare fabric."],
+ ["Sport & movement","Learn the basics of swimming technique","Study body position, breathing and efficient movement; practise within your ability."],
+ ["Communication","Learn storytelling structure","Build a short story with a hook, context, turning point and conclusion."],
+ ["Science","Understand the water cycle","Explain evaporation, condensation, precipitation and collection."],
+ ["Business & finance","Learn to create a simple personal budget","Group income and expenses, then set a realistic savings target."],
+ ["History","Explore ancient Egyptian civilisation","Learn about daily life, writing, religion, architecture and governance."],
+ ["Technology","Understand cybersecurity basics","Learn password managers, multifactor authentication and phishing warning signs."],
+ ["Cooking","Learn to make a basic vinaigrette","Experiment with oil, acid, seasoning and emulsification."],
+ ["Art & design","Study architectural styles","Compare two styles and identify their distinctive features."],
+ ["Language","Practise a 2-minute self-introduction","Speak aloud in a language you're learning and record your progress."],
+ ["Practical life skill","Learn how to read a map","Practise using a map legend, scale, compass directions and landmarks."],
+ ["Science","Discover how vaccines train the immune system","Learn the basic role of immune memory from a trusted health source."],
+ ["Business & finance","Understand marketing funnels","Map awareness, interest, consideration and purchase for a product."],
+ ["Music","Learn how chords are built","Explore major and minor triads and listen for their different sounds."],
+ ["History","Study the history of the Silk Road","Learn how trade moved goods, technologies and ideas across regions."],
+ ["Technology","Learn what artificial intelligence is","Compare narrow AI, machine learning and generative AI at a beginner level."],
+ ["Communication","Practise public speaking","Deliver a one-minute talk, then review clarity, pace and structure."],
+ ["Cooking","Learn how to cook rice consistently","Test a suitable water ratio and resting time for your chosen rice."],
+ ["Practical life skill","Learn basic home tool safety","Identify safe uses for a screwdriver, tape measure and adjustable wrench."],
+ ["Science","Understand how sleep affects memory","Explore sleep stages and their role in learning and recovery."],
+ ["Business & finance","Learn the difference between assets and liabilities","Classify simple examples and understand net worth."],
+ ["Art & design","Learn photography composition","Practise the rule of thirds, leading lines and framing."],
+ ["Language","Learn how to ask questions naturally","Practise who, what, where, when, why and how in your target language."],
+ ["History","Explore the history of the United States","Choose one era and understand its causes, events and consequences."],
+ ["Technology","Build a simple personal webpage","Create a page introducing a hobby, skill or project."],
+ ["Practical life skill","Learn how to plan a trip","Compare routes, travel time, costs, documents and a backup plan."],
+ ["Science","Understand electricity basics","Learn voltage, current, resistance and basic electrical safety."],
+ ["Business & finance","Learn what makes a business model","Describe customers, value proposition, costs, revenue and channels."],
+ ["Music","Explore a genre you've never listened to","Choose an artist, identify its influences and describe what you hear."],
+ ["Communication","Learn negotiation fundamentals","Practise interests, options, alternatives and respectful questions."],
+ ["Cooking","Learn a basic sauce technique","Study a simple pan sauce or tomato sauce and practise carefully."],
+ ["History","Explore the history of the Mediterranean","Study how seafaring, trade and empires shaped the region."],
+ ["Technology","Learn how GPS works","Understand satellites, timing signals and why multiple satellites are used."],
+ ["Practical life skill","Learn basic budgeting for groceries","Plan several meals, write a shopping list and compare unit prices."],
+ ["Science","Explore the science of muscle growth","Learn the basics of progressive overload, recovery and protein."],
+ ["Art & design","Learn typography basics","Compare serif, sans-serif, hierarchy, spacing and readability."],
+ ["Language","Practise listening comprehension","Listen to a short beginner audio clip and write down what you understood."],
+ ["Business & finance","Understand customer research","Write five useful questions to learn what a customer actually needs."],
+ ["History","Learn about the Industrial Revolution","Explore technological change and its social and economic effects."],
+ ["Communication","Practise asking better questions","Turn closed questions into open questions that invite detailed answers."],
+ ["Technology","Learn the basics of data privacy","Understand permissions, data minimisation and secure account settings."],
+ ["Cooking","Learn how herbs and spices differ","Smell, taste and document a few herbs and spices and their uses."],
+ ["Practical life skill","Learn how to maintain a bicycle or scooter","Study tyre checks, lights, brakes and the manufacturer's maintenance guidance."],
+ ["Science","Understand climate and weather","Explain the difference and explore how forecasts are made."],
+ ["Art & design","Try a beginner sketching exercise","Draw a still-life object and practise observing shape, light and shadow."],
+ ["Business & finance","Learn how pricing works","Compare cost-based, value-based and competitor-based pricing."],
+ ["History","Explore the history of the Olympic Games","Compare the ancient games with the modern international event."],
+ ["Language","Hold a 3-minute conversation practice","Use a language exchange, tutor or self-practice dialogue."],
+ ["Practical life skill","Learn how to organise digital files","Create a simple folder system and a reliable backup routine."],
+ ["Science","Explore the basics of genetics","Learn what DNA, genes and chromosomes are and how they relate."],
+ ["Personal challenge","Teach back your favourite thing learned","Explain one topic from the challenge in your own words without reading notes."]
+];
+let learningIdeaIndex=0;
+function learningIdeaForDay(){return LEARNING_IDEAS[(selectedDay-1)%LEARNING_IDEAS.length]}
+function showLearningIdea(){const a=LEARNING_IDEAS[learningIdeaIndex];document.getElementById("learningCategory").textContent=a[0].toUpperCase();document.getElementById("learningSuggestion").textContent=a[1];document.getElementById("learningDescription").textContent=a[2]}
+function nextLearningSuggestion(){learningIdeaIndex=(learningIdeaIndex+1)%LEARNING_IDEAS.length;showLearningIdea()}
+function useLearningSuggestion(){const a=LEARNING_IDEAS[learningIdeaIndex];document.getElementById("learningTopic").value=a[1];document.getElementById("learningType").value=a[0]}
+function learningCount(){let n=0;for(let i=1;i<=75;i++)if(rec(i).learningComplete)n++;return n}
+function learningStreak(){let n=0;for(let i=75;i>=1;i--){if(rec(i).learningComplete)n++;else if(n)break}return n}
+function renderLearning(){const r=rec();document.getElementById("learningDate").textContent=`${formatDate(selectedDay)} · Day ${selectedDay}`;document.getElementById("learningTopic").value=r.learningTopic||"";document.getElementById("learningType").value=r.learningType||"History";document.getElementById("learningMinutes").value=r.learningMinutes||"";document.getElementById("learningNotes").value=r.learningNotes||"";document.getElementById("learningPractice").value=r.learningPractice||"";document.getElementById("learningComplete").checked=!!r.learningComplete;const done=learningCount();document.getElementById("learningDone").textContent=done+"/75";document.getElementById("learningStreak").textContent=learningStreak();document.getElementById("learningBar").style.width=(done/75*100)+"%";learningIdeaIndex=(selectedDay-1)%LEARNING_IDEAS.length;showLearningIdea();let rows=[];for(let i=1;i<=75;i++){const x=rec(i);if(x.learningTopic||x.learningComplete)rows.push(`<div class="habit"><b>Day ${i}</b><span>${escapeHTML(x.learningTopic||"Learning completed")}</span><span class="tag">${x.learningComplete?"Done":"In progress"}</span></div>`)}document.getElementById("learningHistory").innerHTML=rows.length?rows.join(""):'<p class="empty">Your learning journey will appear here as you save entries.</p>'}
+function saveLearning(){const r=rec();r.learningTopic=document.getElementById("learningTopic").value.trim();r.learningType=document.getElementById("learningType").value;r.learningMinutes=document.getElementById("learningMinutes").value;r.learningNotes=document.getElementById("learningNotes").value;r.learningPractice=document.getElementById("learningPractice").value;r.learningComplete=document.getElementById("learningComplete").checked;save();renderLearning();alert("Learning entry saved.")}
+function showPage(name){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==name));document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===name));const f={dashboard:renderDashboard,calendar:renderCalendar,daily:renderDaily,training:renderTraining,nutrition:renderNutrition,books:renderBooks,learning:renderLearning,mental:renderMental,weekly:renderWeekly,progress:renderProgress};if(f[name])f[name]();window.scrollTo(0,0)}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function selectDay(n){selectedDay=Math.max(1,Math.min(75,Number(n)||1));document.getElementById("dayInput").value=selectedDay;renderDaily();renderCalendar();renderDashboard();if(!document.getElementById("learning").classList.contains("hidden"))renderLearning()}
+function changeDay(n){selectDay(selectedDay+n)}
+function count(n){return HABITS.filter(h=>rec(n)[h[0]]===true).length}
+function habitHTML(n){return HABITS.map(([k,l])=>`<label class="habit ${rec(n)[k]?"checked":""}"><input type="checkbox" ${rec(n)[k]?"checked":""} onchange="setHabit(${n},'${k}',this.checked)"><span>${l}</span></label>`).join("")}
+function setHabit(n,k,v){rec(n)[k]=v;save();renderDaily();renderCalendar();renderDashboard()}
+function renderDaily(){const r=rec();document.getElementById("selectedDate").textContent=formatDate(selectedDay);document.getElementById("selectedDay").textContent=`DAY ${selectedDay} / 75`;document.getElementById("dailyHabits").innerHTML=habitHTML(selectedDay);document.querySelectorAll("#daily [data-record]").forEach(el=>{el.value=r[el.dataset.record]??"";el.oninput=()=>setRecord(el.dataset.record,el.value)})}
+function renderCalendar(){let out="",months=[{name:"January",start:1,end:31},{name:"February",start:32,end:59},{name:"March",start:60,end:75}];for(const m of months){let offset=(getDate(m.start).getUTCDay()+6)%7;out+=`<div class="panel"><h3>${m.name} 2027</h3><div class="calendar">${["M","T","W","T","F","S","S"].map(x=>`<div class="weekday">${x}</div>`).join("")}${Array(offset).fill("<div></div>").join("")}`;for(let n=m.start;n<=m.end;n++){out+=`<button class="calendar-day ${n===selectedDay?"selected":""} ${count(n)===10?"done":""}" onclick="selectDay(${n});showPage('daily')"><strong>${getDate(n).getUTCDate()}</strong><small>${count(n)}/10</small></button>`}out+="</div></div>"}document.getElementById("calendarContainer").innerHTML=out}
+function cleanStreak(){let s=0;for(let n=1;n<=75;n++){if(rec(n).alcohol&&rec(n).smoking)s++;else s=0}return s}
+function updateDashboard(){let total=0,perfect=0;for(let n=1;n<=75;n++){total+=count(n);if(count(n)===10)perfect++}let p=Math.round(total/750*100);document.getElementById("dayStat").textContent=selectedDay+"/75";document.getElementById("completionStat").textContent=p+"%";document.getElementById("perfectStat").textContent=perfect;document.getElementById("streakStat").textContent=cleanStreak();document.getElementById("overallBar").style.width=p+"%";document.getElementById("todayCompletion").textContent=count(selectedDay)+"/10";document.getElementById("booksFinished").textContent=data.books.filter(b=>b.progress===100).length+"/3"}
+function renderDashboard(){document.getElementById("todayText").textContent=formatDate(selectedDay);document.getElementById("dashboardHabits").innerHTML=habitHTML(selectedDay);document.getElementById("milestones").innerHTML=[[1,"Challenge begins"],[25,"First assessment"],[50,"Midpoint assessment"],[75,"Final assessment"]].map(([n,t])=>`<div class="habit"><b>Day ${n}</b><span>${t}</span><button class="btn secondary small" onclick="selectDay(${n});showPage('daily')">Open</button></div>`).join("");updateDashboard()}
+function renderTraining(){let i=(selectedDay-1)%7;document.getElementById("workoutSchedule").innerHTML=`<div class="notice">Day ${selectedDay}: ${WORKOUTS[i]}</div>`+WORKOUTS.map((w,j)=>`<div class="habit"><b>${["MON","TUE","WED","THU","FRI","SAT","SUN"][j]}</b><span>${w}</span>${i===j?'<span class="tag">Today</span>':""}</div>`).join("");let a=data.exercises[selectedDay]||[];document.getElementById("exerciseLog").innerHTML=a.length?a.map((e,j)=>`<div class="exercise-card"><b>${escapeHTML(e.name)}</b><p class="muted">${e.sets} sets × ${e.reps} reps · ${e.weight} kg · ${e.duration} min</p><button class="btn danger small" onclick="removeExercise(${j})">Delete</button></div>`).join(""):'<p class="empty">No exercises logged yet.</p>';document.querySelectorAll("#training [data-record]").forEach(el=>{el.value=rec()[el.dataset.record]||"";el.oninput=()=>setRecord(el.dataset.record,el.value)})}
+function addExercise(){let name=document.getElementById("exerciseName").value.trim();if(!name)return alert("Enter an exercise name.");if(!data.exercises[selectedDay])data.exercises[selectedDay]=[];data.exercises[selectedDay].push({name,sets:+document.getElementById("exerciseSets").value||0,reps:+document.getElementById("exerciseReps").value||0,weight:+document.getElementById("exerciseWeight").value||0,duration:+document.getElementById("exerciseDuration").value||0});["exerciseName","exerciseSets","exerciseReps","exerciseWeight","exerciseDuration"].forEach(id=>document.getElementById(id).value="");save();renderTraining()}
+function removeExercise(i){data.exercises[selectedDay].splice(i,1);save();renderTraining()}
+function renderNutrition(){let r=rec();document.getElementById("mealFields").innerHTML=MEALS.map((m,i)=>`<div class="field"><label>${m}</label><input data-meal="meal${i}" value="${escapeHTML(r["meal"+i]||"")}" placeholder="What did you eat?"></div>`).join("");document.querySelectorAll("[data-meal]").forEach(el=>el.oninput=()=>setRecord(el.dataset.meal,el.value));document.querySelectorAll("#nutrition [data-record]").forEach(el=>{el.value=r[el.dataset.record]??"";el.oninput=()=>setRecord(el.dataset.record,el.value)})}
+function renderBooks(){document.getElementById("bookList").innerHTML=data.books.map((b,i)=>`<div class="book-card"><h3>${escapeHTML(b.title)}</h3><p class="muted">${escapeHTML(b.author)} · ${b.target}</p><div class="row"><b>${b.progress}% completed</b><span class="tag">${b.progress===100?"Finished":"In progress"}</span></div><div class="progress"><div style="width:${b.progress}%"></div></div><div class="field"><label>Progress (%)</label><input type="number" min="0" max="100" value="${b.progress}" onchange="updateBook(${i},this.value)"></div></div>`).join("")}
+function updateBook(i,v){data.books[i].progress=Math.max(0,Math.min(100,+v||0));save();renderBooks()}
+function renderMental(){document.querySelectorAll("#mental [data-record]").forEach(el=>{el.value=rec()[el.dataset.record]??"";el.oninput=()=>setRecord(el.dataset.record,el.value)})}
+function renderWeekly(){let html="";for(let w=1;w<=11;w++){let start=(w-1)*7+1,end=Math.min(w*7,75),r=data.weekly[w]||{};html+=`<div class="book-card"><h3>Week ${w}</h3><p class="muted">${formatDate(start)} – ${formatDate(end)}</p>${[["good","What went well?"],["difficult","What was difficult?"],["physical","Physical improvements?"],["mental","Mental wellbeing?"],["next","What will I change next week?"]].map(([k,l])=>`<div class="field"><label>${l}</label><textarea data-week="${w}" data-key="${k}">${escapeHTML(r[k]||"")}</textarea></div>`).join("")}<div class="field"><label>Wellbeing score (1–10)</label><input type="number" min="1" max="10" data-week="${w}" data-key="score" value="${r.score||""}"></div></div>`}document.getElementById("weeklyReviews").innerHTML=html;document.querySelectorAll("[data-week]").forEach(el=>el.oninput=()=>{let w=el.dataset.week,k=el.dataset.key;data.weekly[w]??={};data.weekly[w][k]=el.value;save()})}
+function saveMeasurement(){let n=+document.getElementById("assessmentDay").value;data.measurements[n]={weight:document.getElementById("measureWeight").value,waist:document.getElementById("measureWaist").value,chest:document.getElementById("measureChest").value,arms:document.getElementById("measureArms").value,fat:document.getElementById("measureFat").value};save();renderProgress()}
+function renderProgress(){document.getElementById("measurementHistory").innerHTML=[1,25,50,75].map(n=>{let m=data.measurements[n]||{};return `<div class="book-card"><h3>Day ${n}</h3><p>Weight: ${m.weight||"—"} kg · Waist: ${m.waist||"—"} cm</p><p>Chest: ${m.chest||"—"} cm · Arms: ${m.arms||"—"} cm</p><p>Body fat: ${m.fat||"—"}%</p></div>`}).join("");document.getElementById("finalReflection").value=data.finalReflection||""}
+function saveFinalReflection(){data.finalReflection=document.getElementById("finalReflection").value;save();alert("Reflection saved.")}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="75-day-reset-backup-2027.json";a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.records||!x.books||!x.measurements)throw Error();if(!confirm("Replace planner data with this backup?"))return;data={...data,...x};save();location.reload()}catch(err){alert("Invalid backup file.")}};r.readAsText(f)}
+function resetData(){if(confirm("Delete all planner data on this device? Export a backup first if needed.")&&confirm("Are you absolutely sure?")){localStorage.removeItem(KEY);location.reload()}}
+function init(){load();selectDay(1);renderCalendar();renderDashboard();renderTraining();renderNutrition();renderBooks();renderLearning();renderMental();renderWeekly();renderProgress()}
+init();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error))}
+</script>
+</body>
+</html>
